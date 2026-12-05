@@ -57,11 +57,6 @@
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span class="icon-btn__label">Пошук</span>
         </button>
-        <button class="icon-btn icon-btn--cart" id="cartBtn" type="button" aria-label="Кошик 0">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
-          <span class="icon-btn__label">Кошик</span>
-          <span class="icon-btn__count" id="cartCount">0</span>
-        </button>
         <button class="burger" id="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileMenu">
           <span></span><span></span>
         </button>
@@ -272,7 +267,7 @@
         <article class="step">
           <span class="step__num">01</span>
           <h3>Обери товар</h3>
-          <p>Додай позицію в кошик або натисни «Замовити» на картці. Кошик збереже вибір, навіть якщо перезавантажиш сторінку.</p>
+          <p>Відкрий картку товару, подивись фото й характеристики. Якщо все підходить — тисни «Замовити в Telegram».</p>
         </article>
         <article class="step">
           <span class="step__num">02</span>
@@ -449,30 +444,6 @@
     </div>
   </div>
 
-  <!-- Cart drawer -->
-  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
-  <aside class="cart" id="cartDrawer" inert aria-label="Кошик">
-    <div class="cart__head">
-      <h2>Кошик <span id="cartTitleCount">(0)</span></h2>
-      <button class="icon-btn" id="cartClose" type="button" aria-label="Закрити кошик">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <div class="cart__body" id="cartBody"></div>
-    <div class="cart__foot" id="cartFoot">
-      <div class="cart__note">
-        <span>Нова пошта · 1–2 дні</span>
-        <span>Оплата — в Telegram</span>
-      </div>
-      <div class="cart__total">
-        <span>Сума</span>
-        <strong id="cartTotal">₴0</strong>
-      </div>
-      <button class="btn btn--solid btn--full" id="checkoutBtn" type="button">Оформити в Telegram</button>
-      <p class="cart__hint">Наявність і деталі оплати підтверджує менеджер.</p>
-    </div>
-  </aside>
-
   <!-- Product modal -->
   <div class="pmodal" id="productModal" hidden>
     <div class="pmodal__backdrop" data-pclose></div>
@@ -500,8 +471,7 @@
         <p class="pmodal__desc" id="pmDesc"></p>
         <dl class="specs" id="pmSpecs"></dl>
         <div class="pmodal__buy">
-          <button class="btn btn--solid" id="pmAdd" type="button">Додати в кошик</button>
-          <a class="btn btn--line" id="pmOrder" href="#" target="_blank" rel="noopener">Замовити в Telegram</a>
+          <a class="btn btn--solid btn--full" id="pmOrder" href="#" target="_blank" rel="noopener">Замовити в Telegram</a>
         </div>
         <p class="pmodal__hint">Наявність підтверджує менеджер. Відправка Новою поштою по Україні.</p>
       </div>
@@ -519,13 +489,6 @@
     <button class="dock__item" id="dockSearch" type="button">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <span>Пошук</span>
-    </button>
-    <button class="dock__item" id="dockCart" type="button" aria-label="Кошик 0">
-      <span class="dock__icon">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
-        <span class="dock__count" id="dockCount">0</span>
-      </span>
-      <span>Кошик</span>
     </button>
     <a class="dock__item" href="https://t.me/Turman4ik" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m21 4-3 16-6.5-5L8 19l.5-5.5L21 4z"/><path d="M8.5 13.5 18 7"/></svg>

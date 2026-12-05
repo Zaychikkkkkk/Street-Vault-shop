@@ -1,13 +1,12 @@
 /* =========================================================
    STREET VAULT — graffiti supply
-   Catalog, filters, wishlist, search, cart, product modal.
+   Catalog, filters, wishlist, search, product modal.
    ========================================================= */
 (() => {
   "use strict";
 
   const MANAGER = "Turman4ik";
   const CHANNEL = "valt_street";
-  const CART_KEY = "street-vault-cart";
   const WISH_KEY = "street-vault-wish";
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -149,15 +148,6 @@
   const catalogCount = $("#catalogCount");
   const header = $("#header");
 
-  const cartBtn = $("#cartBtn");
-  const cartCount = $("#cartCount");
-  const cartDrawer = $("#cartDrawer");
-  const cartBody = $("#cartBody");
-  const cartFoot = $("#cartFoot");
-  const cartTotal = $("#cartTotal");
-  const cartTitleCount = $("#cartTitleCount");
-  const cartBackdrop = $("#cartBackdrop");
-
   const modal = $("#productModal");
   const pmImage = $("#pmImage");
   const pmThumbs = $("#pmThumbs");
@@ -166,7 +156,6 @@
   const pmPrice = $("#pmPrice");
   const pmDesc = $("#pmDesc");
   const pmSpecs = $("#pmSpecs");
-  const pmAdd = $("#pmAdd");
   const pmOrder = $("#pmOrder");
   const pmPrev = $("#pmPrev");
   const pmNext = $("#pmNext");
@@ -182,32 +171,13 @@
   const burger = $("#burger");
 
   const toast = $("#toast");
-  const dockCount = $("#dockCount");
-  const dockCartBtn = $("#dockCart");
 
   let activeFilter = "all";
   let currentProduct = null;
   let galleryIndex = 0;
-  let cart = loadCart();
   let wish = loadWish();
 
   /* ---------- Storage ---------- */
-  function loadCart() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(CART_KEY) || "{}");
-      return Object.fromEntries(
-        Object.entries(raw).filter(([id, qty]) => {
-          const p = byId(id);
-          return p && !p.soldOut && Number(qty) > 0;
-        })
-      );
-    } catch {
-      return {};
-    }
-  }
-  function saveCart() {
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
-  }
   function loadWish() {
     try {
       const raw = JSON.parse(localStorage.getItem(WISH_KEY) || "[]");
@@ -231,7 +201,6 @@
 
   const isAnyOpen = () =>
     !modal.hidden ||
-    cartDrawer.classList.contains("is-open") ||
     mobileMenu.classList.contains("is-open") ||
     !searchOverlay.hidden;
 
@@ -363,7 +332,6 @@
     if (filter) applyFilter(filter);
     closeMenu(true);
     closeSearch(true);
-    closeCart(true);
     $("#catalog").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
@@ -397,7 +365,6 @@
     if (!open) return;
     e.preventDefault();
     closeSearch(true);
-    closeCart(true);
     closeMenu(true);
     openModal(open.dataset.open);
   });
@@ -473,15 +440,6 @@
     pmOrder.href = tgLink(orderText);
     pmOrder.textContent = p.soldOut ? "Запитати про нову поставку" : "Замовити в Telegram";
 
-    pmAdd.disabled = Boolean(p.soldOut);
-    pmAdd.textContent = p.soldOut ? "Продано" : "Додати в кошик";
-    pmAdd.onclick = p.soldOut
-      ? null
-      : () => {
-          addToCart(p.id);
-          closeModal();
-        };
-
     modal.hidden = false;
     modal.querySelector(".pmodal__dialog").scrollTop = 0;
     updateScrollLock();
@@ -551,146 +509,6 @@
     updateScrollLock();
   }
   $$("[data-pclose]", modal).forEach((el) => el.addEventListener("click", closeModal));
-
-  /* ---------- Cart ---------- */
-  function cartItems() {
-    return Object.entries(cart)
-      .map(([id, qty]) => ({ product: byId(id), qty: Number(qty) }))
-      .filter((x) => x.product && !x.product.soldOut);
-  }
-  const cartQty = () => cartItems().reduce((s, x) => s + x.qty, 0);
-  const cartSum = () => cartItems().reduce((s, x) => s + x.product.price * x.qty, 0);
-
-  function addToCart(id, qty = 1) {
-    const p = byId(id);
-    if (!p) return;
-    if (p.soldOut) {
-      showToast("Ця позиція продана — запитайте про нову поставку");
-      return;
-    }
-    cart[id] = Math.min((cart[id] || 0) + qty, 9);
-    saveCart();
-    renderCart();
-    showToast(`${p.brand} ${p.name} — додано в кошик`);
-  }
-
-  function changeQty(id, delta) {
-    if (!cart[id]) return;
-    const next = cart[id] + delta;
-    if (next <= 0) delete cart[id];
-    else cart[id] = Math.min(next, 9);
-    saveCart();
-    renderCart();
-  }
-
-  function removeFromCart(id) {
-    delete cart[id];
-    saveCart();
-    renderCart();
-  }
-
-  function renderCart() {
-    const items = cartItems();
-    const count = cartQty();
-    cartCount.textContent = count;
-    cartBtn.setAttribute("aria-label", `Кошик ${count}`);
-    if (dockCount) dockCount.textContent = count;
-    if (dockCartBtn) dockCartBtn.setAttribute("aria-label", `Кошик ${count}`);
-    cartTitleCount.textContent = `(${count})`;
-    cartTotal.textContent = money(cartSum());
-    cartFoot.hidden = items.length === 0;
-
-    if (!items.length) {
-      cartBody.innerHTML = `
-        <div class="cart__empty">
-          <strong>Порожньо</strong>
-          <p>Додай маркер, сквізер або заправку — і ми допоможемо з замовленням.</p>
-          <button class="btn btn--line" type="button" data-cart-close>До каталогу</button>
-        </div>`;
-      return;
-    }
-
-    cartBody.innerHTML = items
-      .map(
-        ({ product: p, qty }) => `
-        <div class="cart-item">
-          <a class="cart-item__img" href="#catalog" data-open="${p.id}" aria-label="Відкрити ${p.brand} ${p.name}">
-            <img src="${p.images[0]}" alt="${p.brand} ${p.name}" loading="lazy" />
-          </a>
-          <div class="cart-item__info">
-            <span class="cart-item__brand">${p.brand}</span>
-            <a class="cart-item__name" href="#catalog" data-open="${p.id}">${p.name}</a>
-            <span class="cart-item__meta">${p.size} · ${p.category}</span>
-            <span class="cart-item__price">${money(p.price * qty)}</span>
-          </div>
-          <div class="cart-item__side">
-            <div class="qty">
-              <button type="button" data-minus="${p.id}" aria-label="Зменшити кількість">−</button>
-              <span>${qty}</span>
-              <button type="button" data-plus="${p.id}" aria-label="Збільшити кількість">+</button>
-            </div>
-            <button class="cart-item__remove" type="button" data-remove="${p.id}">Видалити</button>
-          </div>
-        </div>`
-      )
-      .join("");
-  }
-
-  cartBody.addEventListener("click", (e) => {
-    const minus = e.target.closest("[data-minus]");
-    const plus = e.target.closest("[data-plus]");
-    const remove = e.target.closest("[data-remove]");
-    if (minus) changeQty(minus.dataset.minus, -1);
-    if (plus) changeQty(plus.dataset.plus, 1);
-    if (remove) removeFromCart(remove.dataset.remove);
-    if (e.target.closest("[data-cart-close]")) {
-      closeCart();
-      $("#catalog").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  });
-
-  function openCart() {
-    cartDrawer.inert = false;
-    cartDrawer.classList.add("is-open");
-    showBackdrop(cartBackdrop);
-    updateScrollLock();
-    $("#cartClose").focus({ preventScroll: true });
-  }
-
-  function closeCart(instant = false) {
-    cartDrawer.classList.remove("is-open");
-    cartDrawer.inert = true;
-    hideBackdrop(cartBackdrop);
-    if (instant) cartBackdrop.hidden = true;
-    updateScrollLock();
-  }
-
-  cartBtn.addEventListener("click", openCart);
-  $("#cartClose").addEventListener("click", () => closeCart());
-  cartBackdrop.addEventListener("click", () => closeCart());
-  if (dockCartBtn) dockCartBtn.addEventListener("click", openCart);
-
-  $("#checkoutBtn").addEventListener("click", () => {
-    const items = cartItems();
-    if (!items.length) {
-      showToast("Спочатку додайте товар у кошик");
-      return;
-    }
-    const lines = items.map(
-      ({ product: p, qty }) => `• ${p.brand} — ${p.name} × ${qty} — ${money(p.price * qty)}`
-    );
-    const text = [
-      "Привіт! Хочу замовити з сайту STREET VAULT:",
-      "",
-      ...lines,
-      "",
-      `Разом: ${money(cartSum())}`,
-      "",
-      "Підкажіть, будь ласка, щодо наявності, оплати та доставки Новою поштою.",
-    ].join("\n");
-    window.open(tgLink(text), "_blank", "noopener");
-    showToast("Відкриваємо Telegram");
-  });
 
   /* ---------- Search ---------- */
   function renderSearch(query) {
@@ -798,7 +616,6 @@
     if (e.key === "Escape") {
       if (!searchOverlay.hidden) return closeSearch();
       if (!modal.hidden) return closeModal();
-      if (cartDrawer.classList.contains("is-open")) return closeCart();
       if (mobileMenu.classList.contains("is-open")) return closeMenu();
     }
     if (!modal.hidden && currentProduct) {
@@ -827,7 +644,6 @@
   syncFilterCounts();
   renderProducts();
   renderNew();
-  renderCart();
   $("#year").textContent = new Date().getFullYear();
 
   try {
