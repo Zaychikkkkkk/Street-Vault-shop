@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>STREET VAULT — графіті-маркери, сквізери та заправки</title>
+  <meta name="description" content="STREET VAULT — графіті-спорядження з України. Помпові маркери Molotov, сквізери Grog і Dripper, заправки Flow та стікери. Перевірений потік, чіткий колір, відправка Новою поштою по всій Україні." />
+  <meta name="theme-color" content="#0a0a09" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="STREET VAULT — graffiti supply" />
+  <meta property="og:description" content="Маркери, сквізери, дріпери та заправки для тих, хто залишає слід. Замовлення в Telegram." />
+  <meta property="og:image" content="assets/img/grog-1.jpg" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ccff00'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial,sans-serif' font-size='27' font-weight='900' fill='%230a0a09' text-anchor='middle'%3ESV%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#catalog">Перейти до каталогу</a>
+
+  <!-- Announcement -->
+  <div class="announce">
+    <div class="announce__track">
+      <span>Новий дроп</span><b>✦</b>
+      <span>Відправка по всій Україні</span><b>✦</b>
+      <span>Molotov · Grog · Dripper</span><b>✦</b>
+      <span>Замовлення @Turman4ik</span><b>✦</b>
+      <span>Новий дроп</span><b>✦</b>
+      <span>Відправка по всій Україні</span><b>✦</b>
+      <span>Molotov · Grog · Dripper</span><b>✦</b>
+      <span>Замовлення @Turman4ik</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <nav class="nav nav--left" aria-label="Каталог">
+        <a href="#catalog" data-filter-link="all">Усі товари</a>
+        <a href="#catalog" data-filter-link="Маркери">Маркери</a>
+        <a href="#catalog" data-filter-link="Сквізери">Сквізери</a>
+        <a href="#catalog" data-filter-link="Заправки">Заправки</a>
+        <a href="#catalog" data-filter-link="Стікери">Стікери</a>
+      </nav>
+
+      <a class="logo" href="#top" aria-label="STREET VAULT — Graffiti supply · UA">
+        <span class="logo__mark">STREET VAULT</span>
+        <span class="logo__sub">Graffiti supply · UA</span>
+      </a>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchBtn" type="button" aria-label="Пошук">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="icon-btn__label">Пошук</span>
+        </button>
+        <button class="icon-btn icon-btn--cart" id="cartBtn" type="button" aria-label="Кошик 0">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+          <span class="icon-btn__label">Кошик</span>
+          <span class="icon-btn__count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__rail">
+        <span>STREET VAULT · UA</span>
+        <span class="hero__rail-line" aria-hidden="true"></span>
+        <span>GRAFFITI SUPPLY / DROP 01</span>
+      </div>
+
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="kicker">Маркери · сквізери · дріпери · заправки</p>
+          <h1 class="hero__title">Лиши<br>свій <span class="outline">слід</span></h1>
+          <p class="hero__lead">Все, щоб твій тег виглядав так, як ти задумав: перевірені маркери, сквізери, дріпери та заправки. Соковитий потік, чіткий колір і відправка Новою поштою по всій Україні.</p>
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="#catalog">Дивитись каталог</a>
+            <a class="btn btn--line" href="https://t.me/Turman4ik" target="_blank" rel="noopener">Замовити в Telegram</a>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>Позицій у наявності</dt><dd>06</dd></div>
+            <div><dt>Перевірено вручну</dt><dd>100<span>%</span></dd></div>
+            <div><dt>Відправка</dt><dd>UA<span> 1–2 дні</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__media">
+          <span class="hero__blob" aria-hidden="true"></span>
+          <figure class="hero__img hero__img--main">
+            <img src="assets/img/grog-1.jpg" alt="Сквізер Grog 25 мм" fetchpriority="high" />
+            <figcaption><span>01</span> Grog — squeezer 25 мм</figcaption>
+          </figure>
+          <figure class="hero__img hero__img--small">
+            <img src="assets/img/molotov-1.jpg" alt="Помповий маркер Molotov 15 мм" />
+            <figcaption><span>02</span> Molotov — pump 15 мм</figcaption>
+          </figure>
+          <span class="hero__stamp" aria-hidden="true">STREET<br>VAULT<br><em>2026</em></span>
+          <span class="hero__tag" aria-hidden="true">fresh paint!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-label="Бренди в наявності">
+      <div class="marquee__track">
+        <span>Molotov</span><b>✦</b><span>Grog</span><b>✦</b><span>Dripper</span><b>✦</b><span>Flow Refill</span><b>✦</b><span>Street Vault</span><b>✦</b><span>Stickers</span><b>✦</b>
+        <span>Molotov</span><b>✦</b><span>Grog</span><b>✦</b><span>Dripper</span><b>✦</b><span>Flow Refill</span><b>✦</b><span>Street Vault</span><b>✦</b><span>Stickers</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- Catalog -->
+    <section class="section" id="catalog">
+      <div class="section__head">
+        <div class="section__label">
+          <span class="section__num">01</span>
+          <h2>Усі товари</h2>
+        </div>
+        <span class="section__count" id="catalogCount">6 позицій</span>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="Фільтр за категорією">
+        <button class="chip is-active" type="button" data-filter="all">Усі <span>6</span></button>
+        <button class="chip" type="button" data-filter="Маркери">Маркери <span>2</span></button>
+        <button class="chip" type="button" data-filter="Сквізери">Сквізери <span>2</span></button>
+        <button class="chip" type="button" data-filter="Заправки">Заправки <span>1</span></button>
+        <button class="chip" type="button" data-filter="Стікери">Стікери <span>1</span></button>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+
+      <noscript><p class="noscript">Для перегляду каталогу увімкніть JavaScript або напишіть менеджеру в Telegram: <a href="https://t.me/Turman4ik">@Turman4ik</a>.</p></noscript>
+    </section>
+
+    <!-- Categories -->
+    <section class="section section--tight" id="categories">
+      <div class="section__head">
+        <div class="section__label">
+          <span class="section__num">02</span>
+          <h2>Обери свою зброю</h2>
+        </div>
+        <a class="view-all" href="#catalog">Переглянути все
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="lb-grid">
+        <a class="lb" href="#catalog" data-filter-link="Маркери">
+          <img src="assets/img/molotov-1.jpg" alt="Категорія Маркери" loading="lazy" />
+          <span class="lb__shade"></span>
+          <span class="lb__num">02</span>
+          <span class="lb__name">Маркери</span>
+          <span class="lb__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="lb" href="#catalog" data-filter-link="Сквізери">
+          <img src="assets/img/grog-1.jpg" alt="Категорія Сквізери" loading="lazy" />
+          <span class="lb__shade"></span>
+          <span class="lb__num">02</span>
+          <span class="lb__name">Сквізери</span>
+          <span class="lb__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="lb" href="#catalog" data-filter-link="Заправки">
+          <img src="assets/img/flow-refill-1.jpg" alt="Категорія Заправки" loading="lazy" />
+          <span class="lb__shade"></span>
+          <span class="lb__num">01</span>
+          <span class="lb__name">Заправки</span>
+          <span class="lb__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="lb" href="#catalog" data-filter-link="Стікери">
+          <img src="assets/img/sticker-pack.svg" alt="Категорія Стікери" loading="lazy" />
+          <span class="lb__shade"></span>
+          <span class="lb__num">01</span>
+          <span class="lb__name">Стікери</span>
+          <span class="lb__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- New arrivals -->
+    <section class="section section--tight" id="new">
+      <div class="section__head">
+        <div class="section__label">
+          <span class="section__num">03</span>
+          <h2>Свіже в сховищі</h2>
+        </div>
+        <span class="section__count">Останній дроп</span>
+      </div>
+      <div class="grid grid--new" id="newGrid"></div>
+    </section>
+
+    <!-- Drop archive -->
+    <section class="section section--tight" id="drop">
+      <div class="section__head">
+        <div class="section__label">
+          <span class="section__num">04</span>
+          <h2>З дропу</h2>
+        </div>
+        <a class="view-all" href="https://t.me/valt_street" target="_blank" rel="noopener">Більше в Telegram
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="drop-grid">
+        <a class="drop" href="https://t.me/valt_street" target="_blank" rel="noopener">
+          <img src="assets/img/album-3.jpg" alt="Кадр з дропу STREET VAULT" loading="lazy" />
+          <span class="drop__shade"></span>
+          <span class="drop__tag" aria-hidden="true">fresh</span>
+          <span class="drop__num">01</span>
+        </a>
+        <a class="drop" href="https://t.me/valt_street" target="_blank" rel="noopener">
+          <img src="assets/img/album-5.jpg" alt="Кадр з дропу STREET VAULT" loading="lazy" />
+          <span class="drop__shade"></span>
+          <span class="drop__tag" aria-hidden="true">paint</span>
+          <span class="drop__num">02</span>
+        </a>
+        <a class="drop" href="https://t.me/valt_street" target="_blank" rel="noopener">
+          <img src="assets/img/album-6.jpg" alt="Кадр з дропу STREET VAULT" loading="lazy" />
+          <span class="drop__shade"></span>
+          <span class="drop__tag" aria-hidden="true">drop 01</span>
+          <span class="drop__num">03</span>
+        </a>
+        <a class="drop" href="https://t.me/valt_street" target="_blank" rel="noopener">
+          <img src="assets/img/album-7.jpg" alt="Кадр з дропу STREET VAULT" loading="lazy" />
+          <span class="drop__shade"></span>
+          <span class="drop__tag" aria-hidden="true">vault</span>
+          <span class="drop__num">04</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="about__grid">
+        <div class="about__media">
+          <img class="about__img about__img--a" src="assets/img/album-1.jpg" alt="Дроп STREET VAULT" loading="lazy" />
+          <img class="about__img about__img--b" src="assets/img/album-4.jpg" alt="Графіті-спорядження крупним планом" loading="lazy" />
+          <span class="about__stamp" aria-hidden="true">100%<br>street</span>
+        </div>
+        <div class="about__copy">
+          <span class="eyebrow">05 / Про магазин</span>
+          <h2 class="about__title">Залишити слід —<br>це про характер</h2>
+          <p>STREET VAULT — невеликий магазин графіті-спорядження. Ми збираємо те, чим користуємось самі: помпові маркери, сквізери, дріпери та заправки, які дають рівний потік і тримають колір.</p>
+          <p>Кожну позицію перевіряємо перед відправкою, підбираємо заправку під твій стиль і пакуємо так, щоб нічого не протекло дорогою.</p>
+          <ul class="about__list">
+            <li><span>01</span> Перевіряємо кожен маркер і сквізер вручну</li>
+            <li><span>02</span> Підкажемо, яка заправка підійде саме тобі</li>
+            <li><span>03</span> Надійне пакування та відправка Новою поштою</li>
+          </ul>
+          <a class="btn btn--dark" href="https://t.me/valt_street" target="_blank" rel="noopener">Наш Telegram-канал</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to order -->
+    <section class="section" id="how">
+      <div class="section__head">
+        <div class="section__label">
+          <span class="section__num">06</span>
+          <h2>Як замовити</h2>
+        </div>
+        <span class="section__count">Три прості кроки</span>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step__num">01</span>
+          <h3>Обери товар</h3>
+          <p>Додай позицію в кошик або натисни «Замовити» на картці. Кошик збереже вибір, навіть якщо перезавантажиш сторінку.</p>
+        </article>
+        <article class="step">
+          <span class="step__num">02</span>
+          <h3>Напиши менеджеру</h3>
+          <p>Підтвердимо наявність, колір і кількість. Підкажемо, яка заправка або насадка краще підійде під твої задачі.</p>
+        </article>
+        <article class="step">
+          <span class="step__num">03</span>
+          <h3>Отримай Новою поштою</h3>
+          <p>Надішлемо замовлення відділенням або поштоматом по всій Україні. Деталі оплати узгоджуємо в Telegram.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Delivery -->
+    <section class="section section--tight" id="delivery">
+      <div class="section__head">
+        <div class="section__label">
+          <span class="section__num">07</span>
+          <h2>Доставка та оплата</h2>
+        </div>
+        <span class="section__count">Без сюрпризів</span>
+      </div>
+      <div class="info-grid">
+        <article class="info">
+          <span class="info__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          </span>
+          <h3>Доставка</h3>
+          <p>Нова пошта: відділення або поштомат. Відправка протягом 1–2 днів після підтвердження замовлення.</p>
+          <ul><li>По всій території України</li><li>Трек-номер надішлемо в Telegram</li></ul>
+        </article>
+        <article class="info">
+          <span class="info__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 10h18"/></svg>
+          </span>
+          <h3>Оплата</h3>
+          <p>Умови оплати та доставки узгоджуємо в Telegram до відправки. Без прихованих платежів.</p>
+          <ul><li>Підтвердження наявності перед оплатою</li><li>Деталі — у менеджера @Turman4ik</li></ul>
+        </article>
+        <article class="info">
+          <span class="info__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L4 21l1.1-8A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          </span>
+          <h3>Підтримка</h3>
+          <p>Допоможемо з вибором маркера, насадки чи заправки. Надішлемо додаткові фото перед покупкою.</p>
+          <ul><li>Відповідь у Telegram</li><li>Поради щодо потоку та кольору</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="cta" id="contacts">
+      <div class="cta__inner">
+        <div>
+          <span class="eyebrow eyebrow--dark">08 / Контакти</span>
+          <h2 class="cta__title">Готовий<br>залишити <span class="outline-dark">слід?</span></h2>
+          <p>Напиши менеджеру — підтвердимо наявність, підберемо заправку та оформимо відправку. Нові дропи та відео з фарбою — у каналі й TikTok.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--dark" href="https://t.me/Turman4ik" target="_blank" rel="noopener">@Turman4ik — менеджер</a>
+          <a class="btn btn--dark-line" href="https://t.me/valt_street" target="_blank" rel="noopener">Telegram-канал</a>
+          <a class="btn btn--dark-line" href="https://www.tiktok.com/@vandalshop1234521" target="_blank" rel="noopener">TikTok магазину</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="news">
+        <div class="news__brand">
+          <img class="news__avatar" src="assets/img/avatar.jpg" alt="Аватар каналу STREET VAULT" loading="lazy" />
+          <div>
+            <h2 class="news__title">Дроп-лист</h2>
+            <span class="news__handle">@valt_street</span>
+          </div>
+        </div>
+        <p class="news__copy">Залиш email — і першим дізнавайся про нові поставки, кольори та рідкісні позиції.</p>
+        <form class="news__form" id="newsForm" novalidate>
+          <label class="visually-hidden" for="newsEmail">Email</label>
+          <input class="news__input" id="newsEmail" type="email" name="email" placeholder="Ваш email" autocomplete="email" required />
+          <button class="btn btn--solid" type="submit">Підписатись</button>
+        </form>
+        <p class="news__hint">Без спаму. Тільки нові дропи.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Магазин">
+        <h3>Магазин</h3>
+        <a href="#catalog" data-filter-link="all">Усі товари</a>
+        <a href="#catalog" data-filter-link="Маркери">Маркери</a>
+        <a href="#catalog" data-filter-link="Сквізери">Сквізери</a>
+        <a href="#catalog" data-filter-link="Заправки">Заправки</a>
+        <a href="#catalog" data-filter-link="Стікери">Стікери</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Інформація">
+        <h3>Інформація</h3>
+        <a href="#delivery">Доставка та оплата</a>
+        <a href="#how">Як замовити</a>
+        <a href="#about">Про магазин</a>
+        <a href="#drop">З дропу</a>
+        <a href="https://www.tiktok.com/@vandalshop1234521" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Контакти">
+        <h3>Контакти</h3>
+        <a href="https://t.me/Turman4ik" target="_blank" rel="noopener">@Turman4ik — менеджер</a>
+        <a href="https://t.me/valt_street" target="_blank" rel="noopener">@valt_street — канал</a>
+        <a href="https://www.tiktok.com/@vandalshop1234521" target="_blank" rel="noopener">@vandalshop1234521</a>
+        <span class="footer__note">Відправка по всій Україні</span>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <span class="footer__brand">STREET VAULT — graffiti supply</span>
+      <div class="footer__legal">
+        <a href="#delivery">Доставка</a>
+        <a href="#about">Про нас</a>
+        <a href="#contacts">Контакти</a>
+      </div>
+      <span class="footer__copy">© <span id="year">2026</span> · Зроблено на основі Telegram-каналу</span>
+    </div>
+  </footer>
+
+  <!-- Mobile menu -->
+  <div class="drawer-backdrop" id="menuBackdrop" hidden></div>
+  <aside class="mobile-menu" id="mobileMenu" inert aria-label="Меню">
+    <div class="mobile-menu__head">
+      <span class="logo__mark logo__mark--small">STREET VAULT</span>
+      <button class="icon-btn" id="menuClose" type="button" aria-label="Закрити меню">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Мобільна навігація">
+      <a href="#catalog" data-filter-link="all">Усі товари</a>
+      <a href="#catalog" data-filter-link="Маркери">Маркери</a>
+      <a href="#catalog" data-filter-link="Сквізери">Сквізери</a>
+      <a href="#catalog" data-filter-link="Заправки">Заправки</a>
+      <a href="#catalog" data-filter-link="Стікери">Стікери</a>
+      <a href="#new">Свіже в сховищі</a>
+      <a href="#about">Про магазин</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--solid btn--full" href="https://t.me/Turman4ik" target="_blank" rel="noopener">Написати менеджеру</a>
+      <a class="mobile-menu__tg" href="https://t.me/valt_street" target="_blank" rel="noopener">Telegram-канал ↗</a>
+    </div>
+  </aside>
+
+  <!-- Search -->
+  <div class="search" id="searchOverlay" hidden>
+    <div class="search__backdrop" data-search-close></div>
+    <div class="search__panel" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <div class="search__head">
+        <h2 id="searchTitle">Пошук по сховищу</h2>
+        <button class="icon-btn" id="searchClose" type="button" aria-label="Закрити пошук">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form class="search__form" id="searchForm" role="search">
+        <input class="search__input" id="searchInput" type="search" placeholder="Маркер, сквізер, заправка…" autocomplete="off" aria-label="Пошуковий запит" />
+        <button class="btn btn--solid" type="submit">Знайти</button>
+      </form>
+      <div class="search__chips" id="searchChips">
+        <button class="chip" type="button" data-search-chip="Маркери">Маркери</button>
+        <button class="chip" type="button" data-search-chip="Сквізери">Сквізери</button>
+        <button class="chip" type="button" data-search-chip="Заправки">Заправки</button>
+        <button class="chip" type="button" data-search-chip="Стікери">Стікери</button>
+      </div>
+      <div class="search__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart" id="cartDrawer" inert aria-label="Кошик">
+    <div class="cart__head">
+      <h2>Кошик <span id="cartTitleCount">(0)</span></h2>
+      <button class="icon-btn" id="cartClose" type="button" aria-label="Закрити кошик">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="cart__body" id="cartBody"></div>
+    <div class="cart__foot" id="cartFoot">
+      <div class="cart__note">
+        <span>Нова пошта · 1–2 дні</span>
+        <span>Оплата — в Telegram</span>
+      </div>
+      <div class="cart__total">
+        <span>Сума</span>
+        <strong id="cartTotal">₴0</strong>
+      </div>
+      <button class="btn btn--solid btn--full" id="checkoutBtn" type="button">Оформити в Telegram</button>
+      <p class="cart__hint">Наявність і деталі оплати підтверджує менеджер.</p>
+    </div>
+  </aside>
+
+  <!-- Product modal -->
+  <div class="pmodal" id="productModal" hidden>
+    <div class="pmodal__backdrop" data-pclose></div>
+    <div class="pmodal__dialog" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button class="pmodal__close icon-btn" type="button" data-pclose aria-label="Закрити">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="pmodal__gallery">
+        <div class="pmodal__main">
+          <img id="pmImage" alt="" />
+          <button class="pmodal__nav pmodal__nav--prev" id="pmPrev" type="button" aria-label="Попереднє фото">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="pmodal__nav pmodal__nav--next" id="pmNext" type="button" aria-label="Наступне фото">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <div class="pmodal__dots" id="pmDots"></div>
+        </div>
+        <div class="pmodal__thumbs" id="pmThumbs"></div>
+      </div>
+      <div class="pmodal__info">
+        <div class="pmodal__tags" id="pmTags"></div>
+        <h2 id="pmTitle"></h2>
+        <div class="pmodal__price" id="pmPrice"></div>
+        <p class="pmodal__desc" id="pmDesc"></p>
+        <dl class="specs" id="pmSpecs"></dl>
+        <div class="pmodal__buy">
+          <button class="btn btn--solid" id="pmAdd" type="button">Додати в кошик</button>
+          <a class="btn btn--line" id="pmOrder" href="#" target="_blank" rel="noopener">Замовити в Telegram</a>
+        </div>
+        <p class="pmodal__hint">Наявність підтверджує менеджер. Відправка Новою поштою по Україні.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Mobile quick navigation -->
+  <nav class="mobile-dock" id="mobileDock" aria-label="Швидка навігація">
+    <a class="dock__item" href="#catalog" data-filter-link="all">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg>
+      <span>Каталог</span>
+    </a>
+    <button class="dock__item" id="dockSearch" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Пошук</span>
+    </button>
+    <button class="dock__item" id="dockCart" type="button" aria-label="Кошик 0">
+      <span class="dock__icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="dock__count" id="dockCount">0</span>
+      </span>
+      <span>Кошик</span>
+    </button>
+    <a class="dock__item" href="https://t.me/Turman4ik" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m21 4-3 16-6.5-5L8 19l.5-5.5L21 4z"/><path d="M8.5 13.5 18 7"/></svg>
+      <span>Telegram</span>
+    </a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
